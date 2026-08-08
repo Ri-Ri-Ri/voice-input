@@ -18,7 +18,16 @@ Press a button — speak — press again. Text is pasted wherever your cursor is
 - Runs in the background, starts automatically at login
 - Privacy-minded: transcripts are never written to the log (only their length), trigger/lock files live in a private per-user directory (`~/Library/Application Support/lori/`, mode 0700), recording auto-stops after 10 minutes if you forget it
 
-**Requirements:** macOS 13+ (Apple Silicon runs on Neural Engine; Intel will be noticeably slower), Python 3.11–3.13 (recommended: install from [python.org](https://python.org/downloads/)), ~1.5 GB free disk space (mlx-whisper medium model, cached once).
+**Requirements:** macOS 13+, an Apple Silicon Mac (M1 or later), Python 3.11–3.13 (recommended: install from [python.org](https://python.org/downloads/)), ~1.5 GB free disk space (mlx-whisper medium model, cached once).
+
+## Apple Silicon and Rosetta
+
+Lori runs natively on Apple Silicon and does not depend on Rosetta. The
+Python.org `Python.app` may be a Universal app, but macOS launches its `arm64`
+slice; MLX and Lori's native Python packages run as `arm64` too. The installer
+checks both the current shell and Python before making changes, and stops if
+either is running as Intel code. Apple's future restriction of
+[Rosetta support](https://support.apple.com/102527) therefore does not affect Lori.
 
 ---
 

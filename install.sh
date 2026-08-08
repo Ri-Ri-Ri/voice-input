@@ -1,7 +1,7 @@
 #!/bin/bash
 # ============================================================
 # Lori — installer
-# macOS 13+, arm64 / x86_64, Python 3.11–3.13
+# macOS 13+, Apple Silicon (arm64), Python 3.11–3.13
 # ============================================================
 set -e
 
@@ -12,6 +12,15 @@ err()  { echo -e "${RED}✗${NC}  $*"; exit 1; }
 step() { echo -e "\n${YELLOW}▶${NC} $*"; }
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+step "Checking Apple Silicon..."
+
+if [ "$(uname -m)" != "arm64" ]; then
+    err "Lori requires an Apple Silicon Mac and a native arm64 shell.
+   Intel Macs are unsupported. On Apple Silicon, turn off 'Open using Rosetta'
+   for your terminal, reopen it, and run install.sh again."
+fi
+ok "Native Apple Silicon environment (arm64)."
 
 # ── 1. Python ────────────────────────────────────────────────
 step "Looking for Python 3..."
@@ -42,6 +51,13 @@ if [ -z "$PYTHON_BIN" ]; then
 fi
 
 [ -z "$PYTHON_BIN" ] && err "Python 3 not found. Install from python.org/downloads/ and run install.sh again."
+
+PYTHON_ARCH="$("$PYTHON_BIN" -c 'import platform; print(platform.machine())')"
+if [ "$PYTHON_ARCH" != "arm64" ]; then
+    err "Python must run natively as arm64, but reported: $PYTHON_ARCH.
+   Install a Universal or Apple Silicon build from python.org/downloads/."
+fi
+ok "Python architecture: arm64 (Rosetta not used)."
 
 # ── 2. Install directory ──────────────────────────────────────
 step "Where to install?"
